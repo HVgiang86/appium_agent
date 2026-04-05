@@ -1,0 +1,11 @@
+{
+  "name": "appium-mobile-qa",
+  "description": "Multi-agent Mobile QA Automation system for Claude Code — generates Java/TestNG/JUnit5 Appium tests with Page Object Model, integrated with @gavrix/appium-mcp",
+  "version": "1.0.0",
+  "author": {
+    "name": "Mobile QA Team"
+  },
+  "keywords": [
+    "appium", "mobile", "qa", "automation", "testing", "android", "ios", "java"
+  ]
+}
