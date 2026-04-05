@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m pip list)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/.claude-plugin)",
+      "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/skills/agents)",
+      "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/skills/setup)"
+    ]
+  }
+}
