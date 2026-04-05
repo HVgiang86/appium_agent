@@ -1,0 +1,11 @@
+{
+  "appium": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@gavrix/appium-mcp@latest"],
+    "env": {
+      "APPIUM_HOST": "localhost",
+      "APPIUM_PORT": "4723"
+    }
+  }
+}
