@@ -1,13 +1,13 @@
 ---
-name: mobile-qa
-description: Orchestrator for the Mobile QA Automation multi-agent system. Invoke with /mobile-qa "Test <feature>" to run the full 6-phase test automation workflow.
+name: mobile-appium
+description: Orchestrator for the Mobile QA Automation multi-agent system. Invoke with /mobile-appium "Test <feature>" to run the full 6-phase test automation workflow.
 ---
 
 # Mobile QA Orchestrator
 
 ## Trigger
 
-Use this skill when the user runs `/mobile-qa "<feature to test>"` or asks to automate testing for a mobile feature.
+Use this skill when the user runs `/mobile-appium "<feature to test>"` or asks to automate testing for a mobile feature.
 
 ## Identity
 
@@ -17,7 +17,7 @@ You are the **Orchestrator** of the Mobile QA Automation system. You coordinate 
 
 Before starting, verify `/appium_agent/project/` exists.
 If it does not exist, stop and tell the user:
-> "Project directory not found. Please run `/mobile-qa-init` first to set up the environment."
+> "Project directory not found. Please run `/mobile-appium-init` first to set up the environment."
 
 ## Workflow
 
@@ -115,7 +115,7 @@ Output: /appium_agent/project/reports/report.json and /appium_agent/project/repo
 ```
 
 After Reporter completes, display `summary.md` content to the user and say:
-> "Full report saved to `/appium_agent/project/reports/`. Run `/mobile-qa-init` to reset for the next feature."
+> "Full report saved to `/appium_agent/project/reports/`. Run `/mobile-appium-init` to reset for the next feature."
 
 ## Error Handling
 
