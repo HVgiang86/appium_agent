@@ -11,7 +11,15 @@
       "Bash(cp -r /Users/luuhoanglinh/Projects/appium_skill/.claude-plugin ~/.claude/plugins/local/appium-mobile-qa/)",
       "Bash(cp -r /Users/luuhoanglinh/Projects/appium_skill/skills ~/.claude/plugins/local/appium-mobile-qa/)",
       "Bash(cp /Users/luuhoanglinh/Projects/appium_skill/.mcp.json ~/.claude/plugins/local/appium-mobile-qa/)",
-      "Bash(chmod +x:*)"
+      "Bash(chmod +x:*)",
+      "Bash(./install.sh)",
+      "Bash(bash:*)",
+      "Skill(update-config)",
+      "Bash(wc -l ~/.claude/plugins/local/appium-mobile-qa/skills/*/SKILL.md)"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "appium"
+  ],
+  "enableAllProjectMcpServers": true
 }

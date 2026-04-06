@@ -26,9 +26,9 @@ If it does not exist, stop and tell the user:
 Dispatch the **Analyst** agent with this exact prompt:
 
 ```
-You are the Analyst agent. The user wants to test: "<feature>".
+Use the Skill tool to invoke `mobile-appium-analyst` and follow those instructions exactly.
+The user wants to test: "<feature>".
 Mobile project source is at: <ask user for path if not provided>.
-Follow the analyst skill instructions exactly.
 Output: /appium_agent/project/docs/business_context.md
 ```
 
@@ -53,10 +53,9 @@ Shall I proceed with Phase 2 (test design)? [yes/no]
 Dispatch the **Designer** agent with this prompt:
 
 ```
-You are the Designer agent.
+Use the Skill tool to invoke `mobile-appium-designer` and follow those instructions exactly.
 Input: /appium_agent/project/docs/business_context.md
 Feature under test: "<feature>"
-Follow the designer skill instructions exactly.
 Output: /appium_agent/project/docs/test_plan.md
 ```
 
@@ -65,10 +64,9 @@ Output: /appium_agent/project/docs/test_plan.md
 Dispatch the **Scanner** agent with this prompt:
 
 ```
-You are the Scanner agent.
+Use the Skill tool to invoke `mobile-appium-scanner` and follow those instructions exactly.
 Test plan: /appium_agent/project/docs/test_plan.md
 App must be running on a connected device/emulator with Appium server on localhost:4723.
-Follow the scanner skill instructions exactly.
 Output: /appium_agent/project/docs/element_map.json
 ```
 
@@ -79,12 +77,11 @@ If Scanner reports a HUMAN-IN-THE-LOOP failure, pause and relay the message to t
 Dispatch the **Coder** agent with this prompt:
 
 ```
-You are the Coder agent.
+Use the Skill tool to invoke `mobile-appium-coder` and follow those instructions exactly.
 Inputs:
   - /appium_agent/project/docs/test_plan.md
   - /appium_agent/project/docs/element_map.json
 Mobile project root: <path>
-Follow the coder skill instructions exactly.
 Output: Java test files in /appium_agent/project/tests/
 ```
 
@@ -93,10 +90,9 @@ Output: Java test files in /appium_agent/project/tests/
 Dispatch the **Executor** agent with this prompt:
 
 ```
-You are the Executor agent.
+Use the Skill tool to invoke `mobile-appium-executor` and follow those instructions exactly.
 Test project root: /appium_agent/project/tests/
 Appium server: localhost:4723
-Follow the executor skill instructions exactly.
 Output: test results + logs
 ```
 
@@ -107,10 +103,9 @@ If Executor triggers self-healing, it will re-invoke the Coder internally. If se
 Dispatch the **Reporter** agent with this prompt:
 
 ```
-You are the Reporter agent.
+Use the Skill tool to invoke `mobile-appium-reporter` and follow those instructions exactly.
 Test logs and results are in /appium_agent/project/tests/
 Screenshots (if any) are in /appium_agent/project/reports/screenshots/
-Follow the reporter skill instructions exactly.
 Output: /appium_agent/project/reports/report.json and /appium_agent/project/reports/summary.md
 ```
 

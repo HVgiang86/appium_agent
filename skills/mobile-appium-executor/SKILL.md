@@ -84,7 +84,8 @@ Delegating to Coder agent for fix...
 
 Dispatch the **Coder** agent with this prompt:
 ```
-You are the Coder agent performing a self-healing fix.
+Use the Skill tool to invoke `mobile-appium-coder` and follow those instructions exactly.
+You are performing a self-healing fix.
 Error log:
 <paste full stack trace here>
 Fix the minimal code necessary. Report what you changed.

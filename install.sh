@@ -6,6 +6,7 @@ DEST="$HOME/.claude/plugins/local/$PLUGIN_NAME"
 PLUGINS_JSON="$HOME/.claude/plugins/installed_plugins.json"
 VERSION=$(python3 -c "import json; print(json.load(open('.claude-plugin/plugin.json'))['version'])")
 NOW=$(date -u +"%Y-%m-%dT%H:%M:%S.000Z")
+GIT_SHA=$(git rev-parse HEAD 2>/dev/null || echo "")
 
 echo "Installing $PLUGIN_NAME v$VERSION to $DEST..."
 
@@ -14,7 +15,6 @@ mkdir -p "$DEST"
 rm -rf "$DEST/.claude-plugin" "$DEST/skills" "$DEST/agents"
 cp -r .claude-plugin "$DEST/"
 cp -r skills "$DEST/"
-cp -r agents "$DEST/"
 cp .mcp.json "$DEST/"
 
 # Upsert entry in installed_plugins.json
@@ -42,7 +42,7 @@ entry = {
     "version": version,
     "installedAt": installed_at,
     "lastUpdated": now,
-    "gitCommitSha": "local"
+    "gitCommitSha": "$GIT_SHA"
 }
 data["plugins"][plugin_key] = [entry]
 
