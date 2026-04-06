@@ -7,7 +7,11 @@
       "Bash(git commit -m ':*)",
       "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/.claude-plugin)",
       "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/skills/agents)",
-      "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/skills/setup)"
+      "Bash(mkdir -p ~/.claude/plugins/local/appium-mobile-qa/skills/setup)",
+      "Bash(cp -r /Users/luuhoanglinh/Projects/appium_skill/.claude-plugin ~/.claude/plugins/local/appium-mobile-qa/)",
+      "Bash(cp -r /Users/luuhoanglinh/Projects/appium_skill/skills ~/.claude/plugins/local/appium-mobile-qa/)",
+      "Bash(cp /Users/luuhoanglinh/Projects/appium_skill/.mcp.json ~/.claude/plugins/local/appium-mobile-qa/)",
+      "Bash(chmod +x:*)"
     ]
   }
 }
