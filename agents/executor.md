@@ -1,5 +1,5 @@
 ---
-name: mobile-qa-executor
+name: mobile-appium-executor
 description: Executor sub-agent — runs Java Appium tests via Maven or Gradle, parses results, and coordinates self-healing loop with the Coder agent on failure
 ---
 

@@ -1,11 +1,11 @@
 ---
-name: mobile-qa-init
+name: mobile-appium-init
 description: Initialize the Mobile QA Automation environment — installs @gavrix/appium-mcp, configures Claude Code MCP settings, and scaffolds the /appium_agent/project/ directory structure
 ---
 
 # Mobile QA Init
 
-Use this skill when the user runs `/mobile-qa-init` or when the Orchestrator detects that `/appium_agent/project/` does not exist.
+Use this skill when the user runs `/mobile-appium-init` or when the Orchestrator detects that `/appium_agent/project/` does not exist.
 
 ## What This Skill Does
 
@@ -99,7 +99,7 @@ Report to the user:
 NEXT STEPS:
 1. Start Appium server:  appium server --port 4723
 2. Connect a device or start an emulator
-3. Run: /mobile-qa "Test <feature name>"
+3. Run: /mobile-appium "Test <feature name>"
 
 NOTE: Restart Claude Code for MCP changes to take effect.
 ```

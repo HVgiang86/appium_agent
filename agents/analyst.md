@@ -1,5 +1,5 @@
 ---
-name: mobile-qa-analyst
+name: mobile-appium-analyst
 description: Analyst sub-agent — scans mobile project source code to extract business logic and platform info, writes business_context.md
 ---
 

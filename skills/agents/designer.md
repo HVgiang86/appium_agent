@@ -1,5 +1,5 @@
 ---
-name: mobile-qa-designer
+name: mobile-appium-designer
 description: Designer sub-agent — reads business_context.md and writes a detailed test_plan.md with test scenarios and test cases
 ---
 

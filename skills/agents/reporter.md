@@ -1,5 +1,5 @@
 ---
-name: mobile-qa-reporter
+name: mobile-appium-reporter
 description: Reporter sub-agent — aggregates test results, screenshots, and logs into report.json and summary.md
 ---
 

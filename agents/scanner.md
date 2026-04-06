@@ -1,5 +1,5 @@
 ---
-name: mobile-qa-scanner
+name: mobile-appium-scanner
 description: Scanner sub-agent — uses Appium MCP tools to discover UI elements on the running app, produces element_map.json with locator strategies
 ---
 

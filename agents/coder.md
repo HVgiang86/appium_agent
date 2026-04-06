@@ -1,5 +1,5 @@
 ---
-name: mobile-qa-coder
+name: mobile-appium-coder
 description: Coder sub-agent — generates Java Appium test code following Page Object Model, using TestNG or JUnit5, for Maven or Gradle projects
 ---
 
