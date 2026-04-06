@@ -1,11 +1,14 @@
 {
-  "appium": {
-    "type": "stdio",
-    "command": "npx",
-    "args": ["-y", "@gavrix/appium-mcp@latest"],
-    "env": {
-      "APPIUM_HOST": "localhost",
-      "APPIUM_PORT": "4723"
+  "_comment": "Default config — overwritten by /mobile-appium-init with your project's Appium port",
+  "mcpServers": {
+    "appium": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@gavrix/appium-mcp@latest"],
+      "env": {
+        "APPIUM_HOST": "localhost",
+        "APPIUM_PORT": "4723"
+      }
     }
   }
 }
