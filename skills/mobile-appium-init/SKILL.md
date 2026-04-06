@@ -11,7 +11,7 @@ Use this skill when the user runs `/mobile-appium-init` or when the Orchestrator
 
 1. Checks prerequisites
 2. Installs `@gavrix/appium-mcp` if not present
-3. Adds MCP config to `~/.claude/settings.json`
+3. Writes project-level `.mcp.json` with user-supplied Appium port
 4. Creates `/appium_agent/project/` directory structure
 5. Confirms readiness to user
 
@@ -45,36 +45,47 @@ npx -y @gavrix/appium-mcp@latest --version 2>/dev/null || echo "will install on 
 
 This confirms npx can fetch the package. The actual MCP server runs via `npx -y` on each session start.
 
-### Step 3 — Configure MCP in Claude Code Settings
+### Step 3 — Configure MCP for this project
 
-Read `~/.claude/settings.json`. Add the `mcpServers.appium` block if it does not already exist.
+Ask the user:
+> "Appium port for this project? (press Enter for default: 4723)"
 
-The target state of `~/.claude/settings.json` must include:
+Wait for input. If the user presses Enter without typing, use `4723`.
 
-```json
-{
-  "mcpServers": {
-    "appium": {
-      "command": "npx",
-      "args": ["-y", "@gavrix/appium-mcp@latest"],
-      "env": {
-        "APPIUM_HOST": "localhost",
-        "APPIUM_PORT": "4723"
-      }
-    }
-  }
-}
-```
+Then write `.mcp.json` to the **current working directory** using this logic:
 
-**IMPORTANT:** Merge this into the existing settings — do not overwrite other keys (hooks, enabledPlugins, etc.).
+- If `.mcp.json` does NOT exist, create it with the full content below.
+- If `.mcp.json` already exists, read it first, then update only the `mcpServers.appium` key — preserve all other keys.
 
-After writing, verify:
+Use this Python one-liner to merge safely (replace `<PORT>` with the value entered above):
 
 ```bash
-cat ~/.claude/settings.json | python3 -m json.tool
+python3 -c "
+import json, sys
+path = '.mcp.json'
+port = sys.argv[1]
+try:
+    with open(path) as f:
+        cfg = json.load(f)
+except FileNotFoundError:
+    cfg = {}
+cfg.setdefault('mcpServers', {})['appium'] = {
+    'type': 'stdio',
+    'command': 'npx',
+    'args': ['-y', '@gavrix/appium-mcp@latest'],
+    'env': {'APPIUM_HOST': 'localhost', 'APPIUM_PORT': port}
+}
+with open(path, 'w') as f:
+    json.dump(cfg, f, indent=2)
+print('written')
+" "<PORT>"
 ```
 
-If JSON is invalid, restore from backup and report the error.
+After writing, confirm:
+```
+✓ .mcp.json written at ./ with APPIUM_PORT=<PORT>
+  You must restart Claude Code for this MCP config to take effect.
+```
 
 ### Step 4 — Create Project Directory Structure
 
@@ -93,11 +104,11 @@ Report to the user:
 ```
 ✓ Appium: <version>
 ✓ @gavrix/appium-mcp: configured (npx @gavrix/appium-mcp@latest)
-✓ MCP config: added to ~/.claude/settings.json
+✓ MCP config: .mcp.json written at <current dir> (APPIUM_PORT=<port>)
 ✓ Project directory: /appium_agent/project/ created
 
 NEXT STEPS:
-1. Start Appium server:  appium server --port 4723
+1. Start Appium server:  appium server --port <port>
 2. Connect a device or start an emulator
 3. Run: /mobile-appium "Test <feature name>"
 
